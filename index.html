@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -368,13 +369,13 @@
 
       <!-- ==================== PAGE 5: COMMUNITY ==================== -->
       <section id="page-community" class="page-view py-16 px-6">
-        <div class="max-w-3xl mx-auto">
+        <div class="max-w-5xl mx-auto">
           <div class="text-center mb-10">
             <span class="text-[10px] uppercase tracking-[0.25em] text-ember">Community</span>
-            <h2 class="text-3xl font-normal text-white mt-2">How I Executed This Win (NASDAQ)</h2>
+            <h2 class="text-3xl font-normal text-white mt-2">Trade Reviews & Execution</h2>
           </div>
 
-          <div id="community-video-container"></div>
+          <div id="community-video-container" class="grid grid-cols-1 sm:grid-cols-2 gap-6"></div>
         </div>
       </section>
 
@@ -433,7 +434,10 @@
       { id: 'IUwcfq9MdhU', title: 'How I Executed This Win (NASDAQ)' }
     ];
 
-    const EXECUTION_VIDEO = { id: 'IUwcfq9MdhU', title: 'How I Executed This Win (NASDAQ)' };
+    const COMMUNITY_VIDEOS = [
+      { id: 'UeXt6TRI6WY', title: 'How I Won a Trade & Why I Entered' },
+      { id: 'IUwcfq9MdhU', title: 'How I Executed This Win (NASDAQ)' }
+    ];
 
     function createVideoCard(video) {
       const thumbUrl = `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`;
@@ -481,7 +485,7 @@
 
       const commBox = document.getElementById('community-video-container');
       if (commBox && commBox.children.length === 0) {
-        commBox.appendChild(createVideoCard(EXECUTION_VIDEO));
+        COMMUNITY_VIDEOS.forEach(v => commBox.appendChild(createVideoCard(v)));
       }
     }
 
